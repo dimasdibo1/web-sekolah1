@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Sekolah</title>
+</head>
+<body>
+  <h1>Daftar Siswa</h1>
+  <ul id="list"></ul>
+
+  <!-- WAJIB: load supabase dulu -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- WAJIB: load file koneksi kamu -->
+  <script src="js/supabase.js"></script>
+
+  <!-- Baru pakai supabase di sini -->
+  <script>
+    async function loadSiswa() {
+      const { data, error } = await supabase
+        .from("siswa")
+        .select("nama, nis");
+
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      data.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s.nama + " - " + s.nis;
+        list.appendChild(li);
+      });
+    }
+
+    loadSiswa();
+  </script>
+</body>
+</html>
